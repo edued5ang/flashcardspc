@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flashcards - Pensamento Computacional</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      width: 250px;
+      height: 150px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .card-front {
+      background-color: #0077b6;
+      color: white;
+    }
+
+    .card-back {
+      background-color: #90e0ef;
+      color: #001219;
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Flashcards -->
+  <script>
+    const flashcards = [
+      {
+        question: "O que é decomposição no pensamento computacional?",
+        answer: "É o processo de dividir um problema grande em partes menores e mais fáceis de resolver."
+      },
+      {
+        question: "Por que reconhecer padrões é importante?",
+        answer: "Ajuda a identificar semelhanças e soluções reutilizáveis para problemas semelhantes."
+      },
+      {
+        question: "O que é abstração?",
+        answer: "É focar nas informações essenciais e ignorar os detalhes irrelevantes."
+      },
+      {
+        question: "O que significa algoritmo?",
+        answer: "Uma sequência de passos ou instruções para resolver um problema ou realizar uma tarefa."
+      },
+      {
+        question: "Como a decomposição ajuda a resolver problemas complexos?",
+        answer: "Transforma problemas difíceis em tarefas simples, tornando a solução mais gerenciável."
+      },
+      {
+        question: "Dê um exemplo de reconhecimento de padrões.",
+        answer: "Perceber que vários problemas de matemática seguem a mesma fórmula."
+      },
+      {
+        question: "Como usamos abstração no dia a dia?",
+        answer: "Ao dirigir um carro, ignoramos os detalhes do motor e focamos em acelerar, frear e guiar."
+      },
+      {
+        question: "Qual a relação entre algoritmo e receita de bolo?",
+        answer: "Ambos são instruções passo a passo que levam a um resultado final."
+      },
+      {
+        question: "Qual é a ordem ideal para aplicar os pilares do pensamento computacional?",
+        answer: "Decomposição → Padrões → Abstração → Algoritmo."
+      },
+      {
+        question: "Qual é o benefício final de aplicar os 4 pilares?",
+        answer: "Facilita a resolução eficiente e criativa de problemas, especialmente com tecnologia."
+      }
+    ];
+
+    flashcards.forEach(card => {
+      const cardDiv = document.createElement('div');
+      cardDiv.className = 'card';
+      cardDiv.innerHTML = `
+        <div class="card-inner">
+          <div class="card-front">${card.question}</div>
+          <div class="card-back">${card.answer}</div>
+        </div>
+      `;
+      cardDiv.addEventListener('click', () => {
+        cardDiv.classList.toggle('flipped');
+      });
+      document.body.appendChild(cardDiv);
+    });
+  </script>
+
+</body>
+</html>
